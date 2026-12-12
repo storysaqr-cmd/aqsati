@@ -3,157 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>أقساطي — متابعة تقسيط العملاء</title>
-<meta name="description" content="متابعة أقساط العملاء: كل عميل، المدفوع والفاضل، مواعيد الأقساط، تذكير واتساب، وتقرير التحصيل. شغال من غير نت.">
-<meta name="theme-color" content="#0f5132">
+<title>أقساطي — متابعة أقساط العملاء</title>
+<meta name="description" content="دفتر أقساط العملاء: كل عميل وكم دفع وكم باقي، تذكير واتساب، إيصال استلام، وتقرير بالمتأخرات. شغال من غير نت.">
+<meta name="theme-color" content="#3b3b8f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEcklEQVR4nO3dPXITSwCF0ZGLlAyKLeH9EEGMI/aDt0TZGQuAgBJljCXPT/d099xzcqwpdL9pSdbjnabOvPv4+Vfra6Cex/u7U+treKrpxRg709Q2it0f2Oi5Zu8Ydnsww2eJvUKo/iCGzxa1Q6j2ww2fkmqFUPyHGj41lQ7hpuQPM35qK72xIjUZPi2UOA02nwDGTysltrcpAOOnta0bXB2A8dOLLVtcFYDx05u1m1wcgPHTqzXbXBSA8dO7pRudHYDxM4olW50VgPEzmrmbfTUA42dUc7Zb9KsQMJqrAbj7M7rXNnwxAOPnKK5t2Usgor0YgLs/R3Np004Aov0XgLs/R/XStp0ARPsnAHd/ju75xp0ARPsbgLs/KZ5u3QlANAEQ7WaavPwhz3nzTgCiCYBoAiCaAIh28gaYZE4AogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBob1pfwBE8fP/a5HHf335p8rhH4r8J3qDV8J8TwnpeAq3Uy/inqa9rGY0AVuhxcD1e0wgEQDQBLNTznbbna+uVAIgmAKIJgGgCIJoAiOarEDtY+5tan+rU5wSobMvXFHzFoT4BVFRiwCKoSwBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRAtCG/Depbkpe1/LsZ8XtLQwVg+H07Pz8jhTBEAIY/lpFC6P49gPGPa4TnrvsAoKauAxjhDnJNiev3d1BX1wEcwZYB9D6eI+j2n0f35B9Lr2+InQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBtiH8VYnQ/Pr1d9ec+fPtZ+Ep4zglQ2drxb/2zzCOAikoMWAR1CYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgAqKvFlNl+Iq0sAlW0ZsPHX5+vQOzDkfjkBiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGjdBvD+9kvrS6CQnp/LbgOAPXQdQM93Dubp/TnsOgCorfsAer+DcNkIz93p3cfPv1pfxFwP37+2vgRmGGH4Z0MFcCaEPo00/LMhA4BSun8PADUJgGgCIJoAiCYAot083t+dWl8EtPB4f3dyAhBNAEQTANEEQLSbafrzZqD1hcCezpt3AhBNAET7G4CXQaR4unUnANH+CcApwNE937gTgGj/BeAU4Khe2rYTgGgvBuAU4GgubdoJQLSLATgFOIprW756AoiA0b22YS+BiPZqAE4BRjVnu7NOABEwmrmbnf0SSASMYslWF70HEAG9W7rRxW+CRUCv1mxz1adAIqA3aze5+mNQEdCLLVvc9HsAEdDa1g1u/kWYCGilxPaKjtf/bYY9lLzpFv0qhNOA2kpvrNpgnQaUVOvmWv2OLQS2qP2qYreXLEJgib1eTu/+ml0IXLP3+8imb1rFwDS1/fCku09tRHFsvX1S+BvnjC2EXXPRjAAAAABJRU5ErkJggg==" sizes="192x192">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEcklEQVR4nO3dPXITSwCF0ZGLlAyKLeH9EEGMI/aDt0TZGQuAgBJljCXPT/d099xzcqwpdL9pSdbjnabOvPv4+Vfra6Cex/u7U+treKrpxRg709Q2it0f2Oi5Zu8Ydnsww2eJvUKo/iCGzxa1Q6j2ww2fkmqFUPyHGj41lQ7hpuQPM35qK72xIjUZPi2UOA02nwDGTysltrcpAOOnta0bXB2A8dOLLVtcFYDx05u1m1wcgPHTqzXbXBSA8dO7pRudHYDxM4olW50VgPEzmrmbfTUA42dUc7Zb9KsQMJqrAbj7M7rXNnwxAOPnKK5t2Usgor0YgLs/R3Np004Aov0XgLs/R/XStp0ARPsnAHd/ju75xp0ARPsbgLs/KZ5u3QlANAEQ7WaavPwhz3nzTgCiCYBoAiCaAIh28gaYZE4AogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBob1pfwBE8fP/a5HHf335p8rhH4r8J3qDV8J8TwnpeAq3Uy/inqa9rGY0AVuhxcD1e0wgEQDQBLNTznbbna+uVAIgmAKIJgGgCIJoAiOarEDtY+5tan+rU5wSobMvXFHzFoT4BVFRiwCKoSwBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRAtCG/Depbkpe1/LsZ8XtLQwVg+H07Pz8jhTBEAIY/lpFC6P49gPGPa4TnrvsAoKauAxjhDnJNiev3d1BX1wEcwZYB9D6eI+j2n0f35B9Lr2+InQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBtiH8VYnQ/Pr1d9ec+fPtZ+Ep4zglQ2drxb/2zzCOAikoMWAR1CYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgAqKvFlNl+Iq0sAlW0ZsPHX5+vQOzDkfjkBiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGjdBvD+9kvrS6CQnp/LbgOAPXQdQM93Dubp/TnsOgCorfsAer+DcNkIz93p3cfPv1pfxFwP37+2vgRmGGH4Z0MFcCaEPo00/LMhA4BSun8PADUJgGgCIJoAiCYAot083t+dWl8EtPB4f3dyAhBNAEQTANEEQLSbafrzZqD1hcCezpt3AhBNAET7G4CXQaR4unUnANH+CcApwNE937gTgGj/BeAU4Khe2rYTgGgvBuAU4GgubdoJQLSLATgFOIprW756AoiA0b22YS+BiPZqAE4BRjVnu7NOABEwmrmbnf0SSASMYslWF70HEAG9W7rRxW+CRUCv1mxz1adAIqA3aze5+mNQEdCLLVvc9HsAEdDa1g1u/kWYCGilxPaKjtf/bYY9lLzpFv0qhNOA2kpvrNpgnQaUVOvmWv2OLQS2qP2qYreXLEJgib1eTu/+ml0IXLP3+8imb1rFwDS1/fCku09tRHFsvX1S+BvnjC2EXXPRjAAAAABJRU5ErkJggg==">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="أقساطي">
 <style>
-
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
-  background:#eef2f7;color:#101c2b;font-size:17px;line-height:1.5;
-  padding-bottom:86px;overscroll-behavior-y:contain;
-}
-header.top{
-  position:sticky;top:0;z-index:20;background:#0f5132;color:#fff;
-  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;
-  box-shadow:0 2px 10px rgba(0,0,0,.16)
-}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:#f0f1f8;color:#161628;font-size:17px;line-height:1.5;padding-bottom:86px;overscroll-behavior-y:contain}
+header.top{position:sticky;top:0;z-index:20;background:#3b3b8f;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.16)}
 header.top h1{font-size:19px;margin:0;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header.top .sub{font-size:12px;opacity:.88;font-weight:500;display:block;margin-top:2px}
+header.top .sub{font-size:12px;opacity:.9;font-weight:500;display:block;margin-top:2px}
 .iconbtn{background:rgba(255,255,255,.16);border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:19px;display:flex;align-items:center;justify-content:center}
-.iconbtn:active{background:rgba(255,255,255,.3)}
 main{padding:12px 12px 8px;max-width:640px;margin:0 auto}
-.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(16,28,43,.08)}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(22,22,40,.08)}
 h2{font-size:17px;margin:0 0 10px;font-weight:800}
 h3{font-size:15px;margin:0 0 6px;font-weight:700}
-.muted{color:#5c6b7a;font-size:14px}
+.muted{color:#61617a;font-size:14px}
 .row{display:flex;align-items:center;gap:10px}
 .between{justify-content:space-between}
 .grow{flex:1;min-width:0}
 .big{font-size:24px;font-weight:800;letter-spacing:-.5px}
-.blue{color:#0f5132}.red{color:#c0392b}.amber{color:#a9720b}.green{color:#0f6b4f}
+.indigo{color:#3b3b8f}.red{color:#c0392b}.green{color:#0f6b4f}.amber{color:#a9720b}
 button{font-family:inherit}
-.btn{border:0;border-radius:14px;background:#0f5132;color:#fff;font-size:17px;font-weight:700;padding:14px 18px;min-height:52px;width:100%;display:block}
+.btn{border:0;border-radius:14px;background:#3b3b8f;color:#fff;font-size:17px;font-weight:700;padding:14px 18px;min-height:52px;width:100%;display:block}
 .btn:active{transform:scale(.985);filter:brightness(.95)}
-.btn.sec{background:#e3ecf5;color:#0f5132}
+.btn.sec{background:#e6e6f4;color:#3b3b8f}
 .btn.acc{background:#e8730c}
 .btn.warn{background:#c0392b}
-.btn.ghost{background:#fff;color:#0f5132;border:2px solid #cfdcea}
+.btn.ghost{background:#fff;color:#3b3b8f;border:2px solid #d6d6ea}
 .btn.sm{min-height:42px;padding:8px 12px;font-size:15px;width:auto;border-radius:11px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#fff;border-radius:14px;padding:11px 8px;text-align:center;box-shadow:0 1px 3px rgba(16,28,43,.07)}
-.stat b{display:block;font-size:21px;font-weight:800;line-height:1.2}
-.stat span{font-size:12.5px;color:#5c6b7a}
-.job{background:#fff;border-radius:14px;padding:12px 13px;margin-bottom:9px;box-shadow:0 1px 3px rgba(16,28,43,.07)}
-.job:active{background:#f6f9fc}
-.job .nm{font-weight:800;font-size:16px}
-.pill{font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap}
-.pill.open{background:#fdf0dd;color:#a9720b}
-.pill.ready{background:#e2f4ea;color:#0f6b4f}
-.pill.delivered{background:#e6ebf1;color:#5c6b7a}
-.pill.canceled{background:#fbe4e1;color:#c0392b}
+.stat{background:#fff;border-radius:14px;padding:11px 8px;text-align:center;box-shadow:0 1px 3px rgba(22,22,40,.07)}
+.stat b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.stat span{font-size:12.5px;color:#61617a}
+.cust{background:#fff;border-radius:14px;padding:12px 13px;margin-bottom:9px;box-shadow:0 1px 3px rgba(22,22,40,.07)}
+.cust .nm{font-weight:800;font-size:16px}
+.cust.late{border-right:4px solid #c0392b}
+.pill{font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap;display:inline-block}
+.pill.ok{background:#e2f0ea;color:#0f6b4f}
+.pill.due{background:#fdf0dd;color:#a9720b}
+.pill.late{background:#fbe4e1;color:#c0392b}
+.pill.paid{background:#e6ebf1;color:#61617a}
 .chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 10px}
-.chip{background:#fff;border:1.5px solid #d7e2ee;color:#3b4b5c;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:700;white-space:nowrap}
-.chip.on{background:#0f5132;border-color:#0f5132;color:#fff}
-.search{width:100%;border:1.5px solid #d7e2ee;border-radius:13px;padding:13px 14px;font-size:16px;font-family:inherit;background:#fff;margin-bottom:10px}
+.chip{background:#fff;border:1.5px solid #d8d8ea;color:#42425c;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip.on{background:#3b3b8f;border-color:#3b3b8f;color:#fff}
+.search{width:100%;border:1.5px solid #d8d8ea;border-radius:13px;padding:13px 14px;font-size:16px;font-family:inherit;background:#fff;margin-bottom:10px}
 input,select,textarea{font-family:inherit}
 .field{margin-bottom:11px}
-.field label{display:block;font-size:14px;font-weight:700;margin-bottom:5px;color:#3b4b5c}
-.field input,.field select,.field textarea{
-  width:100%;border:1.5px solid #d7e2ee;border-radius:12px;padding:13px 12px;font-size:17px;background:#fff;color:#101c2b
-}
-.field input:focus,.field textarea:focus{outline:2px solid #0f5132;border-color:#0f5132}
-.field .hint{font-size:12.5px;color:#7b8896;margin-top:4px}
-nav.tabs{
-  position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;display:flex;
-  border-top:1px solid #dde6ef;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(16,28,43,.06)
-}
-nav.tabs button{flex:1;background:none;border:0;padding:9px 2px 10px;font-size:11.5px;color:#7b8896;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav.tabs button .ic{font-size:21px;line-height:1}
-nav.tabs button.on{color:#0f5132}
-nav.tabs button.on .ic{transform:translateY(-1px)}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:5px;color:#42425c}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid #d8d8ea;border-radius:12px;padding:13px 12px;font-size:17px;background:#fff;color:#161628}
+.field input:focus,.field textarea:focus{outline:2px solid #3b3b8f;border-color:#3b3b8f}
+.field .hint{font-size:12.5px;color:#7c7c93;margin-top:4px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;display:flex;border-top:1px solid #e0e0ee;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(22,22,40,.06)}
+nav.tabs button{flex:1;background:none;border:0;padding:9px 2px 10px;font-size:11.5px;color:#7c7c93;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button .ic{font-size:20px;line-height:1}
+nav.tabs button.on{color:#3b3b8f}
 #sheetWrap{position:fixed;inset:0;z-index:60;display:none}
 #sheetWrap.on{display:block}
-#sheetWrap .bd{position:absolute;inset:0;background:rgba(9,18,29,.5)}
-#sheetWrap .sh{position:absolute;left:0;right:0;bottom:0;background:#f4f7fb;border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;padding:8px 14px calc(18px + env(safe-area-inset-bottom));animation:up .18s ease-out}
+#sheetWrap .bd{position:absolute;inset:0;background:rgba(12,12,24,.5)}
+#sheetWrap .sh{position:absolute;left:0;right:0;bottom:0;background:#f6f6fb;border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;padding:8px 14px calc(18px + env(safe-area-inset-bottom));animation:up .18s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:translateY(0);opacity:1}}
-.sh .bar{width:44px;height:5px;border-radius:5px;background:#cdd8e4;margin:4px auto 12px}
-#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#101c2b;color:#fff;padding:11px 18px;border-radius:24px;font-size:14.5px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88%;text-align:center}
+.sh .bar{width:44px;height:5px;border-radius:5px;background:#d3d3e4;margin:4px auto 12px}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#161628;color:#fff;padding:11px 18px;border-radius:24px;font-size:14.5px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88%;text-align:center}
 #toast.on{opacity:.96}
 .lock{background:#fff8ec;border:1.5px dashed #e8a33d;border-radius:14px;padding:12px 13px;font-size:14.5px}
-.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef3f8;font-size:15px}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f8;font-size:15px}
 .kv:last-child{border:0}
-.kv span:first-child{color:#5c6b7a}
+.kv span:first-child{color:#61617a}
 .kv b{font-weight:800}
 table.rep{width:100%;border-collapse:collapse;font-size:14.5px}
-table.rep th,table.rep td{padding:8px 6px;text-align:right;border-bottom:1px solid #eef3f8}
-table.rep th{color:#5c6b7a;font-size:13px;font-weight:700}
+table.rep th,table.rep td{padding:8px 6px;text-align:right;border-bottom:1px solid #f0f0f8}
+table.rep th{color:#61617a;font-size:13px;font-weight:700}
+.prog{height:9px;background:#e6e6f4;border-radius:9px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:#3b3b8f}
+.inst{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0f0f8}
+.inst:last-child{border:0}
+.inst .no{width:26px;height:26px;border-radius:50%;background:#e6e6f4;color:#3b3b8f;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 26px}
+.inst.done .no{background:#e2f0ea;color:#0f6b4f}
+.inst.over .no{background:#fbe4e1;color:#c0392b}
 #printArea{display:none}
-@media print{
-  body>*{display:none!important}
-  body>#printArea{display:block!important;padding:10px;font-size:14px}
-  @page{margin:12mm}
-}
-@media(min-width:560px){.grid2{grid-template-columns:1fr 1fr 1fr 1fr}}
-
+@media print{body>*{display:none!important}body>#printArea{display:block!important;padding:10px;font-size:14px}@page{margin:12mm}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="grow">
-    <h1 id="shopName">أقساطي</h1>
-    <span class="sub" id="topSub"></span>
-  </div>
+  <div class="grow"><h1 id="shopName">أقساطي</h1><span class="sub" id="topSub"></span></div>
   <button class="iconbtn" onclick="openInstall()" aria-label="تثبيت">⬇️</button>
   <button class="iconbtn" onclick="setTab('settings')" aria-label="الإعدادات">⚙️</button>
 </header>
-
 <main id="view"></main>
-
 <nav class="tabs">
   <button data-t="home" onclick="setTab('home')" class="on"><span class="ic">🏠</span>الرئيسية</button>
-  <button data-t="clients" onclick="setTab('clients')"><span class="ic">👥</span>العملاء</button>
+  <button data-t="custs" onclick="setTab('custs')"><span class="ic">👥</span>العملاء</button>
   <button data-t="report" onclick="setTab('report')"><span class="ic">📊</span>التقرير</button>
   <button data-t="settings" onclick="setTab('settings')"><span class="ic">⚙️</span>الإعدادات</button>
 </nav>
-
 <div id="sheetWrap" onclick="if(event.target.id==='sheetWrap'||event.target.className==='bd')closeSheet()">
   <div class="bd"></div>
   <div class="sh" id="sheetBody"></div>
 </div>
 <div id="toast"></div>
 <div id="printArea"></div>
-
 <script>
-var SECRET='AQSATI-EG-2026-9f3a7c15';
+/* ================== الأساسيات ================== */
+var K='aqsati_v1';
+var FREE_CUST=3;
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DAYS=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+var PERIODS={7:'كل أسبوع',14:'كل ١٥ يوم',30:'كل شهر',60:'كل شهرين'};
+
+function blank(){ return {shop:'',phone:'',custs:[],lic:{on:false,code:''}} }
+function load(){
+  try{ var d=JSON.parse(localStorage.getItem(K)||'null'); if(d&&d.custs){ if(!d.lic) d.lic={on:false,code:''}; return d } }catch(e){}
+  return blank();
+}
+var db=load();
+function save(){ try{ localStorage.setItem(K,JSON.stringify(db)) }catch(e){ toast('مش قادر يحفظ — مساحة الموبايل مليانة') } }
+function uid(){ return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6) }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
+function num(v){
+  var s=String(v==null?'':v).replace(/[٠-٩]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d) }).replace(/[^\d.\-]/g,'');
+  var n=parseFloat(s); return isNaN(n)?0:n;
+}
+function money(n){ return Math.round(num(n)).toLocaleString('en-US')+' ج.م' }
+function sh(n){ return Math.round(num(n)).toLocaleString('en-US') }
+function startOfDay(ts){ var d=new Date(ts); d.setHours(0,0,0,0); return d.getTime() }
+function monthRange(ts){ var d=new Date(ts||Date.now()); return [new Date(d.getFullYear(),d.getMonth(),1).getTime(), new Date(d.getFullYear(),d.getMonth()+1,1).getTime()-1] }
+function inR(ts,r){ return ts>=r[0]&&ts<=r[1] }
+function fmtDate(ts){ if(!ts) return '—'; var d=new Date(ts); return d.getDate()+' '+MONTHS[d.getMonth()] }
+function fmtDay(ts){ if(!ts) return '—'; var d=new Date(ts); return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()] }
+function fmtY(ts){ if(!ts) return '—'; var d=new Date(ts); return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear() }
+function dateInputVal(ts){ if(!ts) return ''; var d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') }
+function parseDateInput(v){ var p=String(v||'').split('-'); if(p.length!==3) return 0; var d=new Date(+p[0],+p[1]-1,+p[2],0,0,0,0); return isNaN(d.getTime())?0:d.getTime() }
+function daysBetween(a,b){ return Math.round((startOfDay(b)-startOfDay(a))/86400000) }
+function full(){ return !!(db.lic&&db.lic.on) }
+function cust(id){ for(var i=0;i<db.custs.length;i++){ if(db.custs[i].id===id) return db.custs[i] } return null }
+function toast(m){ if(window.__silent) return; var t=document.getElementById('toast'); t.textContent=m; t.className='on'; clearTimeout(window.__tt); window.__tt=setTimeout(function(){ t.className='' },2200) }
+function sheet(html){ document.getElementById('sheetBody').innerHTML='<div class="bar"></div>'+html; document.getElementById('sheetWrap').className='on' }
+function closeSheet(){ document.getElementById('sheetWrap').className='' }
+
+/* ================== حسابات الأقساط ================== */
+function planPaid(c){ return (c.plan||[]).reduce(function(s,p){ return s+num(p.paid) },0) }
+function paidTotal(c){ return num(c.down)+planPaid(c) }
+function remaining(c){ return Math.max(0,num(c.total)-paidTotal(c)) }
+function overdueOf(c){
+  var t=startOfDay(Date.now()), s=0;
+  (c.plan||[]).forEach(function(p){ if(num(p.paid)<num(p.amount) && startOfDay(p.dueAt)<t) s+=num(p.amount)-num(p.paid) });
+  return s;
+}
+function nextInst(c){
+  var list=(c.plan||[]).filter(function(p){ return num(p.paid)<num(p.amount) });
+  list.sort(function(a,b){ return a.dueAt-b.dueAt });
+  return list[0]||null;
+}
+function lateDays(c){
+  var n=nextInst(c);
+  if(!n) return 0;
+  var d=daysBetween(n.dueAt,Date.now());
+  return d>0?d:0;
+}
+function statusOf(c){
+  if(remaining(c)<=0) return 'paid';
+  if(overdueOf(c)>0) return 'late';
+  var n=nextInst(c);
+  if(n && daysBetween(Date.now(),n.dueAt)<=7) return 'due';
+  return 'ok';
+}
+function totalOutstanding(){ return db.custs.reduce(function(s,c){ return s+remaining(c) },0) }
+function totalOverdue(){ return db.custs.reduce(function(s,c){ return s+overdueOf(c) },0) }
+function collectedIn(r){
+  var s=0;
+  db.custs.forEach(function(c){
+    if(c.createdAt && inR(c.createdAt,r)) s+=num(c.down);
+    (c.plan||[]).forEach(function(p){ if(p.paidAt && inR(p.paidAt,r)) s+=num(p.paid) });
+  });
+  return s;
+}
+function makePlan(total,down,count,period,firstAt){
+  var rem=Math.max(0,num(total)-num(down)), n=Math.max(1,Math.round(num(count))), plan=[];
+  if(rem<=0) return plan;
+  var base=Math.floor(rem/n), acc=0;
+  for(var i=1;i<=n;i++){
+    var amt=(i===n)?(rem-acc):base;
+    acc+=amt;
+    plan.push({no:i,amount:amt,dueAt:startOfDay(firstAt)+(i-1)*num(period)*86400000,paid:0,paidAt:0});
+  }
+  return plan;
+}
+function planSummary(total,down,count,period,firstAt){
+  var plan=makePlan(total,down,count,period,firstAt);
+  if(!plan.length) return 'مفيش أقساط — المبلغ مدفوع بالكامل';
+  return plan.length+' قسط · أول قسط '+fmtDate(plan[0].dueAt)+' · آخر قسط '+fmtDate(plan[plan.length-1].dueAt);
+}
+
+/* ================== كود التفعيل ================== */
+var SECRET='WARSHA-EG-2026-4b81d2af';
 function sha256Bytes(bytes){
-  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var Kc=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
   var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  var l=bytes.length, withOne=l+1, padTo=Math.ceil((withOne+8)/64)*64;
-  var m=new Uint8Array(padTo); m.set(bytes); m[l]=0x80;
+  var l=bytes.length, padTo=Math.ceil((l+9)/64)*64, m=new Uint8Array(padTo); m.set(bytes); m[l]=0x80;
   var bitLen=l*8, hi=Math.floor(bitLen/4294967296), lo=bitLen>>>0;
-  m[padTo-8]=(hi>>>24)&255; m[padTo-7]=(hi>>>16)&255; m[padTo-6]=(hi>>>8)&255; m[padTo-5]=hi&255;
-  m[padTo-4]=(lo>>>24)&255; m[padTo-3]=(lo>>>16)&255; m[padTo-2]=(lo>>>8)&255; m[padTo-1]=lo&255;
-  var w=new Array(64);
-  for(var off=0; off<padTo; off+=64){
-    for(var i=0;i<16;i++) w[i]=((m[off+i*4]<<24)|(m[off+i*4+1]<<16)|(m[off+i*4+2]<<8)|m[off+i*4+3])|0;
+  m[padTo-8]=(hi>>>24)&255;m[padTo-7]=(hi>>>16)&255;m[padTo-6]=(hi>>>8)&255;m[padTo-5]=hi&255;
+  m[padTo-4]=(lo>>>24)&255;m[padTo-3]=(lo>>>16)&255;m[padTo-2]=(lo>>>8)&255;m[padTo-1]=lo&255;
+  var w=new Array(64),i,off;
+  for(off=0;off<padTo;off+=64){
+    for(i=0;i<16;i++) w[i]=((m[off+i*4]<<24)|(m[off+i*4+1]<<16)|(m[off+i*4+2]<<8)|m[off+i*4+3])|0;
     for(i=16;i<64;i++){
       var s0=(rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3));
       var s1=(rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10));
@@ -161,376 +221,596 @@ function sha256Bytes(bytes){
     }
     var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
     for(i=0;i<64;i++){
-      var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
-      var ch=(e&f)^((~e)&g);
-      var t1=(h+S1+ch+K[i]+w[i])|0;
-      var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
-      var mj=(a&b)^(a&c)^(b&c);
+      var S1=rotr(e,6)^rotr(e,11)^rotr(e,25), ch=(e&f)^((~e)&g);
+      var t1=(h+S1+ch+Kc[i]+w[i])|0;
+      var S0=rotr(a,2)^rotr(a,13)^rotr(a,22), mj=(a&b)^(a&c)^(b&c);
       var t2=(S0+mj)|0;
-      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
     }
     H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
     H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
   }
   var out=new Uint8Array(32);
-  for(i=0;i<8;i++){ out[i*4]=(H[i]>>>24)&255; out[i*4+1]=(H[i]>>>16)&255; out[i*4+2]=(H[i]>>>8)&255; out[i*4+3]=H[i]&255; }
+  for(i=0;i<8;i++){ out[i*4]=(H[i]>>>24)&255;out[i*4+1]=(H[i]>>>16)&255;out[i*4+2]=(H[i]>>>8)&255;out[i*4+3]=H[i]&255 }
   return out;
 }
 function rotr(x,n){ return (x>>>n)|(x<<(32-n)) }
-function utf8(str){
-  var out=[],i,c;
-  for(i=0;i<str.length;i++){
-    c=str.charCodeAt(i);
-    if(c<128) out.push(c);
-    else if(c<2048){ out.push(192|(c>>6),128|(c&63)); }
-    else { out.push(224|(c>>12),128|((c>>6)&63),128|(c&63)); }
-  }
-  return new Uint8Array(out);
-}
+function utf8(str){ var out=[],i,c; for(i=0;i<str.length;i++){ c=str.charCodeAt(i); if(c<128) out.push(c); else if(c<2048){ out.push(192|(c>>6),128|(c&63)) } else { out.push(224|(c>>12),128|((c>>6)&63),128|(c&63)) } } return new Uint8Array(out) }
 function hmacSha256(keyStr,msgStr){
   var key=utf8(keyStr), msg=utf8(msgStr);
   if(key.length>64) key=sha256Bytes(key);
-  var ip=new Uint8Array(64), op=new Uint8Array(64);
-  for(var i=0;i<64;i++){ var k=i<key.length?key[i]:0; ip[i]=k^0x36; op[i]=k^0x5c; }
+  var ip=new Uint8Array(64), op=new Uint8Array(64), i;
+  for(i=0;i<64;i++){ var k=i<key.length?key[i]:0; ip[i]=k^0x36; op[i]=k^0x5c }
   var inner=new Uint8Array(64+msg.length); inner.set(ip); inner.set(msg,64);
-  var ih=sha256Bytes(inner);
-  var outer=new Uint8Array(64+32); outer.set(op); outer.set(ih,64);
+  var ih=sha256Bytes(inner), outer=new Uint8Array(64+32); outer.set(op); outer.set(ih,64);
   return sha256Bytes(outer);
 }
-function codeFor(i){
-  var h=hmacSha256(SECRET,'aqsati-full-'+i), s='';
-  for(var k=0;k<12;k++) s+=String(h[k]%10);
-  return s;
-}
+function codeFor(i){ var h=hmacSha256(SECRET,'aqsati-full-'+i), s=''; for(var k=0;k<12;k++) s+=String(h[k]%10); return s }
 function digitsOnly(s){
   var map={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
-  return String(s||'').replace(/[٠-٩۰-۹]/g,function(d){return map[d]||''}).replace(/[^0-9]/g,'');
+  return String(s||'').replace(/[٠-٩۰-۹]/g,function(d){ return map[d]||'' }).replace(/[^0-9]/g,'');
 }
 function prettyCode(c){ return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12) }
 function checkCode(input){
   var c=digitsOnly(input);
   if(c.length!==12) return false;
-  for(var i=1;i<=500;i++){ if(codeFor(i)===c) return true }
+  for(var i=1;i<=800;i++){ if(codeFor(i)===c) return true }
   return false;
 }
 
-
-/* ================== البيانات ================== */
-var K='aqsati.v1';
-var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-var FREE_LIMIT=8;
-function blank(){ return {shop:'',clients:[],counter:1,lic:{on:false,code:''}} }
-var db=blank();
-function load(){ try{ var r=localStorage.getItem(K); if(r){ var d=JSON.parse(r); if(d&&d.clients) db=d } }catch(e){} }
-function save(){ try{ localStorage.setItem(K,JSON.stringify(db)) }catch(e){ toast('مش قادر يحفظ — مساحة الموبايل مليانة') } }
-function uid(){ return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6) }
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
-function num(v){ var n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isNaN(n)?0:n }
-function sh(n){ return Math.round(num(n)).toLocaleString('en-US') }
-function money(n){ return sh(n)+' ج.م' }
-function fmtDate(ts){ if(!ts) return '—'; var d=new Date(ts); return d.getDate()+' '+MONTHS[d.getMonth()] }
-function fmtFull(ts){ if(!ts) return '—'; var d=new Date(ts); return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear() }
-function startOfDay(ts){ var d=new Date(ts); d.setHours(0,0,0,0); return d.getTime() }
-function addMonths(ts,n){ var d=new Date(ts); var day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+n); var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(); d.setDate(Math.min(day,last)); return d.getTime() }
-function monthRange(ts){ var d=new Date(ts||Date.now()); return [new Date(d.getFullYear(),d.getMonth(),1).getTime(), new Date(d.getFullYear(),d.getMonth()+1,1).getTime()-1] }
-function inR(ts,r){ return ts>=r[0]&&ts<=r[1] }
-
-/* ================== حسابات العميل ================== */
-function cTotal(c){ return num(c.total) }
-function cPaysSum(c){ return (c.pays||[]).reduce(function(s,p){ return s+num(p.amt) },0) }
-function cPaid(c){ return num(c.down)+cPaysSum(c) }
-function cRest(c){ return Math.max(0, cTotal(c)-cPaid(c)) }
-function cMonthly(c){ var m=num(c.months); if(m<=0) return 0; return Math.max(0,(cTotal(c)-num(c.down))/m) }
-function cSchedule(c){ var arr=[],m=num(c.months),mo=cMonthly(c),st=c.startAt||Date.now();
-  for(var i=1;i<=m;i++){ arr.push({i:i,dueAt:addMonths(st,i-1),amt:mo}) } return arr }
-function cPaidMonths(c){ var mo=cMonthly(c); if(mo<=0) return 0; return Math.min(num(c.months), Math.floor(cPaysSum(c)/mo+1e-9)) }
-function cNext(c){ var s=cSchedule(c),p=cPaidMonths(c); if(cRest(c)<=0) return null; return s[Math.min(p,s.length-1)]||null }
-function cLate(c){ var s=cSchedule(c),p=cPaidMonths(c),t=startOfDay(Date.now()),n=0;
-  for(var i=0;i<s.length;i++){ if(i>=p && s[i].dueAt<t) n++ } return n }
-function cLateAmt(c){ return Math.min(cRest(c), cMonthly(c)*cLate(c)) }
-function cStatus(c){ if(cRest(c)<=0) return 'done'; if(cLate(c)>0) return 'late'; return 'ok' }
-function totalRest(){ return db.clients.reduce(function(s,c){ return s+cRest(c) },0) }
-function totalLate(){ return db.clients.reduce(function(s,c){ return s+cLateAmt(c) },0) }
-function full(){ return !!(db.lic&&db.lic.on) }
-function find(id){ for(var i=0;i<db.clients.length;i++){ if(db.clients[i].id===id) return db.clients[i] } return null }
-function sortedClients(){ return db.clients.slice().sort(function(a,b){
-  var sa=cStatus(a)==='late'?0:(cStatus(a)==='ok'?1:2), sb=cStatus(b)==='late'?0:(cStatus(b)==='ok'?1:2);
-  if(sa!==sb) return sa-sb; return (b.startAt||0)-(a.startAt||0) }) }
-function dueSoon(days){ var t=startOfDay(Date.now()), end=t+days*86400000, out=[];
-  db.clients.forEach(function(c){ if(cRest(c)<=0) return; var nx=cNext(c); if(nx && nx.dueAt>=t && nx.dueAt<=end) out.push({c:c,inst:nx}) });
-  out.sort(function(a,b){ return a.inst.dueAt-b.inst.dueAt }); return out }
-
-/* ================== واجهة عامة ================== */
-function toast(m){ if(window.__silent) return; var t=document.getElementById('toast'); if(!t) return; t.textContent=m; t.className='on'; clearTimeout(window.__tt); window.__tt=setTimeout(function(){ t.className='' },2200) }
-function sheet(html){ document.getElementById('sheetBody').innerHTML='<div class="bar"></div>'+html; document.getElementById('sheetWrap').className='on' }
-function closeSheet(){ document.getElementById('sheetWrap').className='' }
-function pill(txt,cls){ return '<span class="pill '+cls+'">'+txt+'</span>' }
-function statusPill(c){ var s=cStatus(c);
-  if(s==='done') return pill('خلص','delivered');
-  if(s==='late') return pill('متأخر '+cLate(c),'canceled');
-  return pill('منتظم','ready') }
-
 /* ================== الشاشات ================== */
 var tab='home', cFilter='all', cSearch='';
+var view=document.getElementById('view');
 function setTab(t){ tab=t; var bs=document.querySelectorAll('nav.tabs button'); for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on',bs[i].getAttribute('data-t')===t); render(); window.scrollTo(0,0) }
 function render(){
-  var v=document.getElementById('view'); if(!v) return;
   document.getElementById('shopName').textContent=db.shop||'أقساطي';
-  document.getElementById('topSub').textContent=db.clients.length+' عميل';
-  if(tab==='home') v.innerHTML=vHome();
-  else if(tab==='clients') v.innerHTML=vClients();
-  else if(tab==='report') v.innerHTML=vReport();
-  else v.innerHTML=vSettings();
+  var late=db.custs.filter(function(c){ return statusOf(c)==='late' }).length;
+  document.getElementById('topSub').textContent=late?(late+' عميل متأخر · باقي '+money(totalOutstanding())):('الباقي عند العملاء '+money(totalOutstanding()));
+  if(tab==='home') view.innerHTML=vHome();
+  else if(tab==='custs') view.innerHTML=vCusts();
+  else if(tab==='report') view.innerHTML=vReport();
+  else view.innerHTML=vSettings();
 }
-function statCard(label,val,cls){ return '<div class="stat"><b class="'+(cls||'')+'">'+val+'</b><span>'+label+'</span></div>' }
-
+function statusPill(c){
+  var s=statusOf(c);
+  var label={paid:'خلص',late:'متأخر',due:'قريب',ok:'ماشي'}[s];
+  return '<span class="pill '+s+'">'+label+'</span>';
+}
+function custCard(c){
+  var st=statusOf(c), rem=remaining(c), n=nextInst(c), pct=num(c.total)>0?Math.round(paidTotal(c)*100/num(c.total)):0;
+  return '<div class="cust '+(st==='late'?'late':'')+'" onclick="openCust(\''+c.id+'\')">'
+    +'<div class="row between"><div class="grow"><div class="nm">'+esc(c.name)+'</div>'
+    +'<div class="muted">'+money(paidTotal(c))+' من '+money(c.total)+'</div></div>'+statusPill(c)+'</div>'
+    +'<div class="prog"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="row between"><span class="muted">الباقي <b class="red">'+money(rem)+'</b></span>'
+    +'<span class="muted">'+(n?('القسط الجاي '+fmtDate(n.dueAt)):'مفيش أقساط')+'</span></div></div>';
+}
 function vHome(){
-  var soon=dueSoon(7), h='';
-  h+='<div class="card"><div class="grid3">'
-   + statCard('مستحق عند الناس', money(totalRest()), 'blue')
-   + statCard('متأخر', money(totalLate()), '')
-   + statCard('عملاء', sh(db.clients.length), '')
-   + '</div></div>';
-  h+='<button class="btn acc" style="margin:12px 0" onclick="clientForm()">+ عميل جديد</button>';
-  h+='<div class="card"><div class="row between"><b>أقساط مستحقة خلال ٧ أيام</b><span class="muted">'+soon.length+'</span></div>';
-  if(!soon.length){ h+='<p class="muted">مفيش أقساط مستحقة الأسبوع ده.</p>' }
-  else { h+='<div style="margin-top:8px">'; soon.forEach(function(x){
-      h+='<div class="job" onclick="clientSheet(\''+x.c.id+'\')"><div class="row between"><span class="nm">'+esc(x.c.name)+'</span><span class="muted">'+money(x.inst.amt)+'</span></div>'
-       + '<div class="row between" style="margin-top:4px"><span class="muted">'+fmtDate(x.inst.dueAt)+'</span>'+statusPill(x.c)+'</div></div>' }) } h+='</div>';
-  h+='</div>';
-  var late=db.clients.filter(function(c){ return cStatus(c)==='late' });
-  if(late.length){
-    h+='<div class="card"><div class="row between"><b>متأخرين</b><span class="muted">'+late.length+'</span></div><div style="margin-top:8px">';
-    late.forEach(function(c){ h+='<div class="job" onclick="clientSheet(\''+c.id+'\')"><div class="row between"><span class="nm">'+esc(c.name)+'</span><span class="muted">'+money(cRest(c))+'</span></div><div class="muted" style="margin-top:4px">متأخر '+cLate(c)+' قسط · '+money(cLateAmt(c))+'</div></div>' });
-    h+='</div></div>';
+  var lateList=db.custs.filter(function(c){ return statusOf(c)==='late' }).sort(function(a,b){ return overdueOf(b)-overdueOf(a) });
+  var soon=db.custs.filter(function(c){ var n=nextInst(c); return n && daysBetween(Date.now(),n.dueAt)>=0 && daysBetween(Date.now(),n.dueAt)<=7 }).sort(function(a,b){ return nextInst(a).dueAt-nextInst(b).dueAt });
+  var m=monthRange();
+  var html='<div class="grid3" style="margin-bottom:12px">'
+    +'<div class="stat"><b>'+db.custs.length+'</b><span>عملاء</span></div>'
+    +'<div class="stat"><b class="red">'+sh(totalOverdue())+'</b><span>متأخر</span></div>'
+    +'<div class="stat"><b>'+sh(totalOutstanding())+'</b><span>الباقي كله</span></div></div>';
+  html+='<div class="card"><div class="kv"><span>اتقبض الشهر ده</span><b class="green">'+money(collectedIn(m))+'</b></div>'
+    +'<div class="kv"><span>عملاء متأخرين</span><b class="red">'+lateList.length+'</b></div></div>';
+  html+='<button class="btn" style="margin-bottom:12px" onclick="openCustForm()">➕ عميل جديد بالتقسيط</button>';
+  if(lateList.length){
+    html+='<h2>متأخرين — كلمهم</h2>';
+    html+=lateList.map(function(c){
+      return '<div class="cust late"><div class="row between"><div class="grow"><div class="nm">'+esc(c.name)+'</div>'
+        +'<div class="muted">متأخر '+money(overdueOf(c))+' · '+lateDays(c)+' يوم</div></div>'
+        +'<button class="btn acc sm" onclick="event.stopPropagation();msgSheet(\''+c.id+'\',\'remind\')">تذكير</button></div></div>';
+    }).join('');
   }
-  return h;
-}
-
-function vClients(){
-  var q=cSearch.trim(), list=sortedClients();
-  if(q) list=list.filter(function(c){ return (c.name||'').indexOf(q)>=0 || (c.phone||'').indexOf(q)>=0 });
-  if(cFilter==='late') list=list.filter(function(c){ return cStatus(c)==='late' });
-  if(cFilter==='ok') list=list.filter(function(c){ return cStatus(c)==='ok' });
-  if(cFilter==='done') list=list.filter(function(c){ return cStatus(c)==='done' });
-  var h='<input class="search" id="cSearch" placeholder="دور باسم العميل أو رقم الموبايل" value="'+esc(cSearch)+'" oninput="cSearch=this.value;render();var e=document.getElementById(\'cSearch\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}">';
-  h+='<div class="chips">'
-   + ['all|الكل','late|متأخرين','ok|منتظمين','done|خلصوا'].map(function(x){ var k=x.split('|')[0]; return '<button class="chip'+(cFilter===k?' on':'')+'" onclick="cFilter=\''+k+'\';render()">'+x.split('|')[1]+'</button>' }).join('')
-   + '</div>';
-  if(!list.length) h+='<div class="card"><p class="muted">مفيش عملاء هنا لسه.</p></div>';
-  list.forEach(function(c){
-    var nx=cNext(c);
-    h+='<div class="card" style="margin-bottom:10px" onclick="clientSheet(\''+c.id+'\')">'
-     + '<div class="row between"><b>'+esc(c.name)+'</b>'+statusPill(c)+'</div>'
-     + '<div class="row between" style="margin-top:6px"><span class="muted">الفاضل</span><span>'+money(cRest(c))+'</span></div>'
-     + '<div class="row between" style="margin-top:2px"><span class="muted">'+(nx?('القسط الجاي '+fmtDate(nx.dueAt)):'خلص الحساب')+'</span><span class="muted">'+(nx?money(nx.amt):'')+'</span></div>'
-     + '</div>';
-  });
-  return h;
-}
-
-function clientSheet(id){
-  var c=find(id); if(!c) return;
-  var s=cSchedule(c), pm=cPaidMonths(c), t=startOfDay(Date.now()), h='';
-  h+='<div class="row between"><b style="font-size:20px">'+esc(c.name)+'</b>'+statusPill(c)+'</div>';
-  if(c.phone) h+='<div class="muted" style="margin-top:4px">'+esc(c.phone)+'</div>';
-  h+='<div class="card" style="margin:12px 0"><div class="grid3">'
-   + statCard('إجمالي', money(cTotal(c)), 'blue') + statCard('دفع', money(cPaid(c)), '') + statCard('الفاضل', money(cRest(c)), '') + '</div>';
-  if(cTotal(c)>0){ var pct=Math.min(100,Math.round(cPaid(c)/cTotal(c)*100));
-    h+='<div style="height:8px;background:#e6eef7;border-radius:6px;margin-top:12px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#0f5132"></div></div><div class="muted" style="margin-top:6px">'+pct+'% اتدفع</div>' }
-  h+='</div>';
-  h+='<button class="btn acc" style="width:100%;margin-bottom:8px" onclick="payForm(\''+c.id+'\')">سجّل دفع</button>'
-   + '<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn sec grow" onclick="remind(\''+c.id+'\')">واتساب</button>'
-   + '<button class="btn sec grow" onclick="receipt(\''+c.id+'\')">إيصال</button></div>';
-  h+='<div class="card"><b>جدول الأقساط</b>';
-  if(!s.length) h+='<p class="muted">مفيش أقساط محددة.</p>';
-  s.forEach(function(x){
-    var paid = x.i<=pm, late = !paid && x.dueAt<t;
-    h+='<div class="row between" style="padding:7px 0;border-bottom:1px solid #eef2f7">'
-     + '<span>قسط '+x.i+'</span><span class="muted">'+fmtDate(x.dueAt)+'</span><span>'+money(x.amt)+'</span>'
-     + (paid?pill('مدفوع','delivered'):(late?pill('متأخر','canceled'):pill('جاي','ready')))+'</div>';
-  });
-  h+='</div>';
-  if((c.pays||[]).length){
-    h+='<div class="card"><b>الدفعات</b>';
-    c.pays.slice().sort(function(a,b){ return b.at-a.at }).forEach(function(p){
-      h+='<div class="row between" style="padding:6px 0"><span class="muted">'+fmtFull(p.at)+'</span><span>'+money(p.amt)+'</span></div>' });
-    h+='</div>';
+  if(soon.length){
+    html+='<h2 style="margin-top:14px">أقساطهم قريبة</h2>';
+    html+=soon.map(function(c){ var n=nextInst(c); return '<div class="cust" onclick="openCust(\''+c.id+'\')"><div class="row between"><div class="grow"><div class="nm">'+esc(c.name)+'</div><div class="muted">قسط '+money(n.amount-n.paid)+' يوم '+fmtDay(n.dueAt)+'</div></div><span class="pill due">قريب</span></div></div>' }).join('');
   }
-  if(c.note) h+='<div class="card"><b>ملاحظات</b><p class="muted">'+esc(c.note)+'</p></div>';
-  h+='<div class="row" style="gap:8px"><button class="btn ghost grow" onclick="clientForm(\''+c.id+'\')">تعديل</button>'
-   + '<button class="btn warn" onclick="delClient(\''+c.id+'\')">مسح</button></div>';
-  sheet(h);
+  if(!db.custs.length) html+='<div class="card"><div class="muted">مفيش عملاء لسه. دوس «عميل جديد بالتقسيط» واكتب المبلغ وعدد الأقساط — البرنامج يوزّعهم ويحسب الباقي لوحده.</div></div>';
+  return html;
 }
+function vCusts(){
+  var list=db.custs.slice();
+  if(cFilter==='late') list=list.filter(function(c){ return statusOf(c)==='late' });
+  else if(cFilter==='open') list=list.filter(function(c){ return remaining(c)>0 });
+  else if(cFilter==='paid') list=list.filter(function(c){ return remaining(c)<=0 });
+  if(cSearch){ var q=cSearch.toLowerCase(); list=list.filter(function(c){ return (c.name||'').toLowerCase().indexOf(q)>=0 || String(c.phone||'').indexOf(q)>=0 }) }
+  list.sort(function(a,b){ return remaining(b)-remaining(a) });
+  var html='<input class="search" id="qBox" placeholder="دوّر باسم العميل أو رقم الموبايل" value="'+esc(cSearch)+'" oninput="doSearch(this.value)">';
+  html+='<div class="chips">'+chip('all','الكل')+chip('open','عليهم باقي')+chip('late','متأخرين')+chip('paid','خلصوا')+'</div>';
+  if(!list.length) html+='<div class="card"><div class="muted">مفيش عملاء في القايمة دي.</div></div>';
+  else html+=list.map(custCard).join('');
+  html+='<button class="btn" style="margin-top:12px" onclick="openCustForm()">➕ عميل جديد</button>';
+  return html;
+}
+function chip(k,label){ return '<button class="chip '+(cFilter===k?'on':'')+'" onclick="setFilter(\''+k+'\')">'+label+'</button>' }
+function setFilter(k){ cFilter=k; render() }
+function doSearch(v){ cSearch=v; render(); var box=document.getElementById('qBox'); if(box){ box.focus(); box.value=v; box.setSelectionRange(v.length,v.length) } }
 
-function payForm(id){
-  var c=find(id); if(!c) return;
-  var nx=cNext(c), amt=nx?Math.round(nx.amt):Math.round(cRest(c));
-  var h='<b style="font-size:18px">سجّل دفع — '+esc(c.name)+'</b>'
-   + '<div class="field" style="margin-top:12px"><label>المبلغ (ج.م)</label><input id="pAmt" inputmode="decimal" value="'+amt+'"></div>'
-   + '<div class="field"><label>التاريخ</label><input id="pDate" type="date" value="'+dateVal(Date.now())+'"></div>'
-   + '<div class="hint">الفاضل بعد الدفعة: '+money(Math.max(0,cRest(c)-amt))+'</div>'
-   + '<button class="btn acc" style="margin-top:12px" onclick="addPay(\''+id+'\')">احفظ الدفعة</button>';
-  sheet(h);
+/* ================== عميل جديد ================== */
+function openCustForm(id){
+  var c=id?cust(id):null;
+  if(!c && !full() && db.custs.length>=FREE_CUST){
+    sheet('<h3>وصلت لحد النسخة المجانية</h3><p class="muted">النسخة المجانية بتسجل '+FREE_CUST+' عملاء. النسخة الكاملة بلا حدود وبتفتح التذكيرات والإيصالات وتقرير المتأخرات.</p>'
+      +'<button class="btn" onclick="openActivate()">عندي كود تفعيل</button>'
+      +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">بعدين</button>');
+    return;
+  }
+  var first=c?((c.plan&&c.plan[0])?c.plan[0].dueAt:Date.now()):Date.now();
+  sheet('<h3>'+(c?'تعديل بيانات العميل':'عميل جديد بالتقسيط')+'</h3>'
+    +'<div class="field"><label>اسم العميل</label><input id="cName" value="'+esc(c?c.name:'')+'" placeholder="اسم العميل"></div>'
+    +'<div class="field"><label>الموبايل (للتذكير على واتساب)</label><input id="cPhone" inputmode="tel" value="'+esc(c?c.phone:'')+'" placeholder="01xxxxxxxxx"></div>'
+    +'<div class="grid2"><div class="field"><label>إجمالي المبلغ</label><input id="cTotal" inputmode="numeric" value="'+(c?num(c.total):'')+'" placeholder="0" oninput="planPreview()"></div>'
+    +'<div class="field"><label>دفع مقدمًا</label><input id="cDown" inputmode="numeric" value="'+(c?num(c.down):0)+'" oninput="planPreview()"></div></div>'
+    +'<div class="grid2"><div class="field"><label>عدد الأقساط</label><input id="cCount" inputmode="numeric" value="'+(c?num(c.count):'')+'" placeholder="6" oninput="planPreview()"></div>'
+    +'<div class="field"><label>كل قد إيه</label><select id="cPeriod" onchange="planPreview()">'
+    +Object.keys(PERIODS).map(function(k){ return '<option value="'+k+'"'+(c&&num(c.period)===+k?' selected':'')+'>'+PERIODS[k]+'</option>' }).join('')
+    +'</select></div></div>'
+    +'<div class="field"><label>تاريخ أول قسط</label><input id="cFirst" type="date" value="'+dateInputVal(first)+'" onchange="planPreview()"></div>'
+    +'<div class="field"><label>ملاحظات</label><input id="cNote" value="'+esc(c?c.note:'')+'" placeholder="مثال: بطاقة رقم قومي / ضامن"></div>'
+    +'<div class="card" style="background:#f2f2fa;margin:8px 0"><div id="planPrev" style="font-size:14.5px;line-height:1.7"></div></div>'
+    +'<button class="btn" onclick="saveCust(\''+(c?c.id:'')+'\')">'+(c?'حفظ التعديل':'سجّل العميل')+'</button>'
+    +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">إلغاء</button>');
+  planPreview();
 }
-function dateVal(ts){ var d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') }
-function addPay(id){
-  var c=find(id); if(!c) return;
-  var amt=num(document.getElementById('pAmt').value), dv=document.getElementById('pDate').value;
-  if(amt<=0){ toast('اكتب مبلغ صح'); return }
-  var at=dv?new Date(dv+'T12:00:00').getTime():Date.now();
-  c.pays=c.pays||[]; c.pays.push({at:at,amt:amt});
-  save(); closeSheet(); render(); toast('اتسجلت الدفعة');
+function planPreview(){
+  var el=document.getElementById('planPrev'); if(!el) return;
+  var total=num(document.getElementById('cTotal').value), down=num(document.getElementById('cDown').value);
+  var count=num(document.getElementById('cCount').value), period=num(document.getElementById('cPeriod').value)||30;
+  var first=parseDateInput(document.getElementById('cFirst').value)||Date.now();
+  if(!total||!count){ el.innerHTML='<span class="muted">اكتب المبلغ وعدد الأقساط وهتشوف الأقساط بتتوزع إزاي.</span>'; return }
+  var plan=makePlan(total,down,count,period,first);
+  if(!plan.length){ el.innerHTML='<b class="green">المبلغ مدفوع بالكامل بالمقدم — مفيش أقساط.</b>'; return }
+  el.innerHTML='<b>'+plan.length+' قسط</b> — القسط '+money(plan[0].amount)
+    +(plan.length>1?(' · آخر قسط '+money(plan[plan.length-1].amount)):'')
+    +'<br><span class="muted">أول قسط '+fmtY(plan[0].dueAt)+' · آخر قسط '+fmtY(plan[plan.length-1].dueAt)+'</span>'
+    +'<br><span class="muted">إجمالي الأقساط '+money(plan.reduce(function(s,p){ return s+p.amount },0))+' + مقدم '+money(down)+'</span>';
 }
-
-function clientForm(id){
-  var c=id?find(id):null, isNew=!c;
-  var h='<b style="font-size:18px">'+(isNew?'عميل جديد':'تعديل العميل')+'</b>'
-   + '<div class="field" style="margin-top:12px"><label>اسم العميل *</label><input id="fName" value="'+esc(c?c.name:'')+'" placeholder="مثال: أحمد سيد"></div>'
-   + '<div class="field"><label>رقم الموبايل</label><input id="fPhone" inputmode="tel" value="'+esc(c?c.phone:'')+'" placeholder="01xxxxxxxxx"><div class="hint">عشان تبعتله تذكير واتساب.</div></div>'
-   + '<div class="field"><label>إجمالي المبلغ (ج.م) *</label><input id="fTotal" inputmode="decimal" value="'+(c?c.total:'')+'" placeholder="مثال: 6000"></div>'
-   + '<div class="field"><label>المقدم (ج.م)</label><input id="fDown" inputmode="decimal" value="'+(c?c.down:'0')+'"></div>'
-   + '<div class="field"><label>عدد الأقساط</label><input id="fMonths" inputmode="numeric" value="'+(c?c.months:'6')+'"></div>'
-   + '<div class="field"><label>تاريخ أول قسط</label><input id="fStart" type="date" value="'+dateVal(c&&c.startAt?c.startAt:Date.now())+'"></div>'
-   + '<div class="field"><label>ملاحظات</label><textarea id="fNote" rows="2">'+esc(c?c.note:'')+'</textarea></div>'
-   + '<button class="btn acc" style="margin-top:12px" onclick="saveClient(\''+(id||'')+'\')">حفظ</button>';
-  sheet(h);
-}
-function saveClient(id){
-  var name=(document.getElementById('fName').value||'').trim();
-  var total=num(document.getElementById('fTotal').value);
+function saveCust(id){
+  var name=(document.getElementById('cName').value||'').trim();
   if(!name){ toast('اكتب اسم العميل'); return }
+  var total=num(document.getElementById('cTotal').value), down=num(document.getElementById('cDown').value);
+  var count=num(document.getElementById('cCount').value), period=num(document.getElementById('cPeriod').value)||30;
+  var first=parseDateInput(document.getElementById('cFirst').value)||startOfDay(Date.now());
   if(total<=0){ toast('اكتب إجمالي المبلغ'); return }
-  var c=id?find(id):null;
-  if(!c){
-    if(!full() && db.clients.length>=FREE_LIMIT){ closeSheet(); openActivate(); return }
-    c={id:uid(),pays:[],at:Date.now()}; db.clients.push(c);
-  }
-  c.name=name;
-  c.phone=(document.getElementById('fPhone').value||'').trim();
-  c.total=total;
-  c.down=num(document.getElementById('fDown').value);
-  c.months=Math.max(0,Math.round(num(document.getElementById('fMonths').value)));
-  var st=document.getElementById('fStart').value;
-  c.startAt=st?new Date(st+'T12:00:00').getTime():Date.now();
-  c.note=(document.getElementById('fNote').value||'').trim();
-  save(); closeSheet(); render(); toast('اتحفظ');
-}
-function delClient(id){
-  var c=find(id); if(!c) return;
-  sheet('<b>تمسح '+esc(c.name)+'؟</b><p class="muted">كل الدفعات المسجلة هتتمسح معاه.</p>'
-   + '<div class="row" style="gap:8px"><button class="btn warn grow" onclick="doDelClient(\''+id+'\')">امسح</button><button class="btn sec" onclick="closeSheet()">إلغاء</button></div>');
-}
-function doDelClient(id){ db.clients=db.clients.filter(function(c){ return c.id!==id }); save(); closeSheet(); render(); toast('اتمسح') }
-
-function remind(id){
-  var c=find(id); if(!c) return;
-  var nx=cNext(c);
-  var txt='أهلاً '+c.name+'، تذكير بخصوص القسط. '
-   + 'المتبقي: '+money(cRest(c))+' من إجمالي '+money(cTotal(c))+'. '
-   + (nx?('القسط الجاي: '+money(nx.amt)+' يوم '+fmtFull(nx.dueAt)+'. '):'')
-   + (db.shop?('— '+db.shop):'');
-  var ph=(c.phone||'').replace(/[^0-9]/g,'');
-  if(ph && ph.charAt(0)==='0') ph='20'+ph.slice(1);
-  if(!ph){ toast('مفيش رقم موبايل للعميل ده'); return }
-  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(txt),'_blank');
-}
-
-function receipt(id){
-  var c=find(id); if(!c) return;
-  var last=(c.pays||[]).slice().sort(function(a,b){ return b.at-a.at })[0];
-  var h='<div style="padding:16px;font-family:inherit;direction:rtl">'
-   + '<h2 style="margin:0 0 4px">'+(esc(db.shop)||'إيصال دفع')+'</h2>'
-   + '<div class="muted">إيصال دفع — '+fmtFull(last?last.at:Date.now())+'</div>'
-   + '<hr style="margin:12px 0;border:none;border-top:1px dashed #999">'
-   + '<div class="row between"><span>العميل</span><b>'+esc(c.name)+'</b></div>'
-   + '<div class="row between" style="margin-top:6px"><span>إجمالي المبلغ</span><span>'+money(cTotal(c))+'</span></div>'
-   + '<div class="row between" style="margin-top:6px"><span>المدفوع</span><span>'+money(cPaid(c))+'</span></div>'
-   + '<div class="row between" style="margin-top:6px"><span>الفاضل</span><b>'+money(cRest(c))+'</b></div>'
-   + (last?('<div class="row between" style="margin-top:6px"><span>آخر دفعة</span><span>'+money(last.amt)+'</span></div>'):'')
-   + '<hr style="margin:12px 0;border:none;border-top:1px dashed #999">'
-   + '<div class="muted" style="font-size:12px">شكراً لتعاملك معانا.</div></div>';
-  var pa=document.getElementById('printArea'); if(pa) pa.innerHTML=h;
-  closeSheet(); setTimeout(function(){ window.print() },150);
-}
-
-function vReport(){
-  var r=monthRange(repMonth), h='';
-  var rows=[];
-  db.clients.forEach(function(c){
-    if(c.down && inR(c.startAt||0,r)) rows.push({at:c.startAt,name:c.name,amt:num(c.down),kind:'مقدم'});
-    (c.pays||[]).forEach(function(p){ if(inR(p.at,r)) rows.push({at:p.at,name:c.name,amt:num(p.amt),kind:'قسط'}) });
-  });
-  rows.sort(function(a,b){ return b.at-a.at });
-  var sum=rows.reduce(function(s,x){ return s+x.amt },0);
-  var d=new Date(repMonth);
-  h+='<div class="card"><div class="row between"><button class="btn sm sec" onclick="shiftMonth(-1)">‹</button><b>'+MONTHS[d.getMonth()]+' '+d.getFullYear()+'</b><button class="btn sm sec" onclick="shiftMonth(1)">›</button></div>'
-   + '<div class="grid2" style="margin-top:12px">'+statCard('اتحصّل الشهر ده', money(sum), 'blue')+statCard('عدد الدفعات', sh(rows.length), '')+'</div></div>';
-  if(!full()){
-    h+='<div class="card"><b>تفاصيل التحصيل في النسخة الكاملة</b><p class="muted">النسخة المجانية بتوريك إجمالي الشهر. افتح النسخة الكاملة عشان تشوف كل دفعة باسم صاحبها.</p><button class="btn acc" onclick="openActivate()">افتح النسخة الكاملة</button></div>';
+  if(down>total){ toast('المقدم أكبر من المبلغ'); return }
+  var phone=(document.getElementById('cPhone').value||'').trim();
+  var note=document.getElementById('cNote').value||'';
+  if(id){
+    var c=cust(id); if(!c) return;
+    c.name=name; c.phone=phone; c.note=note; c.total=total; c.down=down; c.count=count; c.period=period;
+    if(!c.plan||!c.plan.length||paidTotal(c)===down){ c.plan=makePlan(total,down,count,period,first) }
+    save(); closeSheet(); render(); toast('اتعدّل ✓');
   } else {
-    h+='<div class="card"><b>الدفعات</b>';
-    if(!rows.length) h+='<p class="muted">مفيش دفعات الشهر ده.</p>';
-    rows.forEach(function(x){ h+='<div class="row between" style="padding:6px 0;border-bottom:1px solid #eef2f7"><span>'+esc(x.name)+'</span><span class="muted">'+x.kind+' · '+fmtDate(x.at)+'</span><span>'+money(x.amt)+'</span></div>' });
-    h+='</div>';
+    var rec={id:uid(),name:name,phone:phone,note:note,total:total,down:down,count:count,period:period,createdAt:Date.now(),plan:makePlan(total,down,count,period,first)};
+    db.custs.push(rec); save(); closeSheet(); render(); toast('اتسجل ✓ — الباقي '+money(remaining(rec)));
   }
-  return h;
 }
-var repMonth=Date.now();
-function shiftMonth(n){ repMonth=addMonths(repMonth,n); render() }
+function delCust(id){
+  db.custs=db.custs.filter(function(c){ return c.id!==id });
+  save(); closeSheet(); render(); toast('اتمسح');
+}
 
+/* ================== ملف العميل ================== */
+function openCust(id){
+  var c=cust(id); if(!c) return;
+  var pct=num(c.total)>0?Math.round(paidTotal(c)*100/num(c.total)):0;
+  var list=(c.plan||[]).slice().sort(function(a,b){ return a.dueAt-b.dueAt });
+  var instHtml=list.map(function(p){
+    var rest=Math.max(0,num(p.amount)-num(p.paid));
+    var over=rest>0 && startOfDay(p.dueAt)<startOfDay(Date.now());
+    return '<div class="inst '+(rest<=0?'done':(over?'over':''))+'">'
+      +'<div class="no">'+p.no+'</div>'
+      +'<div class="grow"><div style="font-weight:700;font-size:15px">'+money(p.amount)+(rest>0&&num(p.paid)>0?(' <span class="muted">(دفع '+money(p.paid)+')</span>'):'')+'</div>'
+      +'<div class="muted" style="font-size:13px">'+fmtDate(p.dueAt)+(rest<=0?(' · اتدفع '+fmtDate(p.paidAt)):(over?' · متأخر':''))+'</div></div>'
+      +(rest>0?('<button class="btn sec sm" onclick="openPay(\''+c.id+'\','+p.no+')">قبض</button>'):'<span class="pill paid">تم</span>')
+      +'</div>';
+  }).join('');
+  sheet('<h3>'+esc(c.name)+' '+statusPill(c)+'</h3>'
+    +'<div class="prog"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="card" style="background:#fff;margin:8px 0">'
+    +'<div class="kv"><span>الإجمالي</span><b>'+money(c.total)+'</b></div>'
+    +'<div class="kv"><span>المقدم</span><b>'+money(c.down)+'</b></div>'
+    +'<div class="kv"><span>اتقبض من الأقساط</span><b>'+money(planPaid(c))+'</b></div>'
+    +'<div class="kv"><span>الباقي</span><b class="red">'+money(remaining(c))+'</b></div>'
+    +(overdueOf(c)>0?'<div class="kv"><span>متأخر</span><b class="red">'+money(overdueOf(c))+' ('+lateDays(c)+' يوم)</b></div>':'')
+    +'<div class="kv"><span>الموبايل</span><b>'+esc(c.phone||'—')+'</b></div>'
+    +(c.note?'<div class="kv"><span>ملاحظات</span><b>'+esc(c.note)+'</b></div>':'')
+    +'</div>'
+    +'<button class="btn" onclick="openPay(\''+c.id+'\',0)">💰 قبض دفعة</button>'
+    +'<button class="btn acc" style="margin-top:10px" onclick="msgSheet(\''+c.id+'\',\'remind\')">📲 تذكير واتساب</button>'
+    +'<div class="grid2" style="margin-top:10px">'
+    +'<button class="btn sec sm" style="width:100%" onclick="openCustForm(\''+c.id+'\')">تعديل البيانات</button>'
+    +'<button class="btn sec sm" style="width:100%" onclick="lastReceipt(\''+c.id+'\')">إيصال آخر دفعة</button>'
+    +'</div>'
+    +'<div class="card" style="background:#fff;margin-top:12px"><h3>الأقساط</h3>'+(instHtml||'<div class="muted">مفيش أقساط — مدفوع بالكامل.</div>')+'</div>'
+    +'<button class="btn ghost" style="margin-top:4px" onclick="askDelCust(\''+c.id+'\')">امسح العميل</button>'
+    +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">قفل</button>');
+}
+function askDelCust(id){
+  var c=cust(id); if(!c) return;
+  sheet('<h3>تمسح '+esc(c.name)+'؟</h3><p class="muted">هيتشال هو وأقساطه من الدفتر. لو فيه فلوس لسه عليه متعملش كده — سجّل الدفعة بدل ما تمسح.</p>'
+    +'<button class="btn warn" onclick="delCust(\''+id+'\')">امسح</button><button class="btn sec" style="margin-top:10px" onclick="openCust(\''+id+'\')">رجوع</button>');
+}
+
+/* ================== القبض ================== */
+function openPay(id,no){
+  var c=cust(id); if(!c) return;
+  var p=null;
+  if(no) for(var i=0;i<c.plan.length;i++){ if(c.plan[i].no===no) p=c.plan[i] }
+  var def=p?Math.max(0,num(p.amount)-num(p.paid)):remaining(c);
+  sheet('<h3>قبض دفعة'+(p?(' — قسط '+p.no):'')+'</h3>'
+    +'<p class="muted">'+(p?('قسط '+money(p.amount)+' مستحق '+fmtDate(p.dueAt)):('الباقي على العميل '+money(remaining(c))))+'</p>'
+    +'<div class="field"><label>المبلغ المقبوض</label><input id="payAmt" inputmode="numeric" value="'+sh(def)+'"></div>'
+    +'<div class="field"><label>ملاحظة (اختياري)</label><input id="payNote" value="" placeholder="كاش / فودافون كاش"></div>'
+    +'<button class="btn" onclick="doPay(\''+c.id+'\','+(p?p.no:0)+')">سجّل القبض</button>'
+    +'<button class="btn ghost" style="margin-top:10px" onclick="openCust(\''+c.id+'\')">رجوع</button>');
+}
+function doPay(id,no){
+  var c=cust(id); if(!c) return;
+  var amt=num(document.getElementById('payAmt').value);
+  if(amt<=0){ toast('اكتب المبلغ'); return }
+  var note=(document.getElementById('payNote').value||'').trim();
+  var left=amt, now=Date.now(), touched=[];
+  var targets=c.plan.slice().sort(function(a,b){ return a.dueAt-b.dueAt });
+  if(no){ targets=targets.filter(function(p){ return p.no===no }) }
+  targets.forEach(function(p){
+    if(left<=0) return;
+    var rest=Math.max(0,num(p.amount)-num(p.paid));
+    if(rest<=0) return;
+    var take=Math.min(rest,left);
+    p.paid=num(p.paid)+take; p.paidAt=now; if(note) p.note=note;
+    left-=take; touched.push(p.no);
+  });
+  c.lastPay={amt:amt,at:now,note:note,inst:touched};
+  save(); render();
+  if(left>0) toast('اتقبض '+money(amt-left)+' — الباقي '+money(left)+' زيادة عن المطلوب');
+  else toast('اتقبض ✓ الباقي '+money(remaining(c)));
+  openCust(c.id);
+}
+
+/* ================== واتساب ================== */
+function waPhone(p){
+  var d=String(p||'').replace(/[^\d]/g,'');
+  if(!d) return '';
+  if(d.indexOf('00')===0) d=d.slice(2);
+  if(d.indexOf('20')===0) return d;
+  if(d.charAt(0)==='0') return '20'+d.slice(1);
+  if(d.length===10) return '20'+d;
+  return d;
+}
+function waMsg(c,kind){
+  var shop=db.shop||'';
+  var n=nextInst(c);
+  if(kind==='receipt'){
+    var p=c.lastPay||{amt:0,at:Date.now()};
+    return 'تم استلام '+money(p.amt)+' من '+c.name+(shop?(' — '+shop):'')+'.'
+      +' الباقي '+money(remaining(c))+(n?(' — القسط الجاي '+fmtDate(n.dueAt)):'')+'. شكرًا.';
+  }
+  if(kind==='thanks'){
+    return 'شكرًا '+c.name+'، تم سداد الأقساط بالكامل'+(shop?(' في '+shop):'')+'.';
+  }
+  if(kind==='remind'){
+    if(remaining(c)<=0) return 'شكرًا '+c.name+'، أقساطك خلصت كلها.';
+    var od=overdueOf(c);
+    if(od>0){
+      return 'تذكير: عليك '+money(od)+' متأخر'+(shop?(' في '+shop):'')
+        +'. إجمالي الباقي '+money(remaining(c))+'. تحب تحوّل النهاردة ولا نحدد ميعاد؟';
+    }
+    return 'تذكير: قسطك الجاي '+money(n.amount-n.paid)+' يوم '+fmtDay(n.dueAt)
+      +(shop?(' في '+shop):'')+'. الباقي كله '+money(remaining(c))+'.';
+  }
+  return '';
+}
+function sendWa(id,kind){
+  var c=cust(id); if(!c) return;
+  var ph=waPhone(c.phone), txt=encodeURIComponent(waMsg(c,kind));
+  window.open(ph?('https://wa.me/'+ph+'?text='+txt):('https://wa.me/?text='+txt),'_blank');
+}
+function msgSheet(id,kind){
+  var c=cust(id); if(!c) return;
+  var k=kind||'remind';
+  sheet('<h3>رسالة لـ '+esc(c.name)+'</h3><p class="muted">هتفتح في واتساب جاهزة — تبعت زي ما هي.</p>'
+    +'<div class="card" style="background:#f2f2fa;margin:10px 0"><div style="font-size:15px;line-height:1.7">'+esc(waMsg(c,k))+'</div></div>'
+    +'<button class="btn" onclick="sendWa(\''+c.id+'\',\''+k+'\')">📲 افتح واتساب وابعت</button>'
+    +'<div class="grid2" style="margin-top:10px">'
+    +'<button class="btn sec sm" style="width:100%" onclick="msgSheet(\''+c.id+'\',\'remind\')">تذكير بالقسط</button>'
+    +'<button class="btn sec sm" style="width:100%" onclick="msgSheet(\''+c.id+'\',\'receipt\')">إيصال قبض</button>'
+    +'</div><button class="btn ghost" style="margin-top:10px" onclick="openCust(\''+c.id+'\')">رجوع</button>');
+}
+
+/* ================== الإيصال ================== */
+function receiptHTML(c){
+  var shop=db.shop||'';
+  var p=c.lastPay||{amt:0,at:Date.now(),inst:[]};
+  return '<div style="font-family:Tahoma,Arial,sans-serif;color:#000">'
+    +'<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px">'
+    +'<div style="font-size:20px;font-weight:800">'+esc(shop||'إيصال قبض')+'</div>'
+    +'<div style="font-size:14px">إيصال استلام دفعة</div></div>'
+    +'<table style="width:100%;font-size:14px;border-collapse:collapse">'
+    +'<tr><td style="padding:4px 0">التاريخ</td><td style="text-align:left">'+fmtY(p.at)+'</td></tr>'
+    +'<tr><td style="padding:4px 0">العميل</td><td style="text-align:left">'+esc(c.name)+'</td></tr>'
+    +(c.phone?'<tr><td style="padding:4px 0">الموبايل</td><td style="text-align:left">'+esc(c.phone)+'</td></tr>':'')
+    +'<tr><td style="padding:4px 0">المبلغ المقبوض</td><td style="text-align:left;font-weight:800">'+money(p.amt)+'</td></tr>'
+    +(p.inst&&p.inst.length?'<tr><td style="padding:4px 0">عن الأقساط</td><td style="text-align:left">'+p.inst.join(', ')+'</td></tr>':'')
+    +'</table>'
+    +'<table style="width:100%;font-size:14px;border-collapse:collapse;margin-top:10px;border-top:1px solid #000">'
+    +'<tr><td style="padding:5px 0">إجمالي المبلغ</td><td style="text-align:left">'+money(c.total)+'</td></tr>'
+    +'<tr><td style="padding:5px 0">المدفوع كله</td><td style="text-align:left">'+money(paidTotal(c))+'</td></tr>'
+    +'<tr><td style="padding:5px 0;font-weight:800">الباقي</td><td style="text-align:left;font-weight:800">'+money(remaining(c))+'</td></tr>'
+    +'</table>'
+    +'<div style="font-size:12.5px;margin-top:14px;border-top:1px dashed #000;padding-top:8px">'
+    +'الإيصال صادر إلكترونيًا من دفتر أقساطي.'+(db.phone?('<br>تليفون: '+esc(db.phone)):'')+'<br>التوقيع: .......................</div></div>';
+}
+function lastReceipt(id){
+  var c=cust(id); if(!c) return;
+  if(!c.lastPay){ toast('مفيش دفعة متسجلة للعميل ده'); return }
+  if(!full()){ openActivate(); return }
+  document.getElementById('printArea').innerHTML=receiptHTML(c);
+  setTimeout(function(){ window.print() },200);
+}
+
+/* ================== التقرير ================== */
+function vReport(){
+  if(!full()){
+    return '<h2>ملخص سريع</h2>'
+      +'<div class="grid3" style="margin-bottom:12px">'
+      +'<div class="stat"><b>'+db.custs.length+'</b><span>عملاء</span></div>'
+      +'<div class="stat"><b class="red">'+sh(totalOverdue())+'</b><span>متأخر</span></div>'
+      +'<div class="stat"><b>'+sh(totalOutstanding())+'</b><span>الباقي كله</span></div></div>'
+      +'<div class="lock">كشف حساب العملاء وتقرير الشهر في النسخة الكاملة.</div>'
+      +'<button class="btn" style="margin-top:12px" onclick="openActivate()">عندي كود تفعيل</button>';
+  }
+  var m=monthRange();
+  var sales=db.custs.reduce(function(s,c){ return s+num(c.total) },0);
+  var collected=db.custs.reduce(function(s,c){ return s+paidTotal(c) },0);
+  var out=totalOutstanding(), over=totalOverdue();
+  var rows=db.custs.slice().sort(function(a,b){ return overdueOf(b)-overdueOf(a) }).map(function(c){
+    return '<tr><td>'+esc(c.name)+'</td><td>'+sh(c.total)+'</td><td>'+sh(paidTotal(c))+'</td><td class="'+(remaining(c)>0?'red':'')+'">'+sh(remaining(c))+'</td></tr>';
+  }).join('');
+  return '<h2>تقرير '+MONTHS[new Date().getMonth()]+'</h2>'
+    +'<div class="grid3" style="margin-bottom:12px">'
+    +'<div class="stat"><b>'+db.custs.length+'</b><span>عملاء</span></div>'
+    +'<div class="stat"><b>'+sh(sales)+'</b><span>إجمالي البيوع</span></div>'
+    +'<div class="stat"><b class="green">'+sh(collected)+'</b><span>اتقبض كله</span></div></div>'
+    +'<div class="card"><div class="kv"><span>الباقي عند العملاء</span><b>'+money(out)+'</b></div>'
+    +'<div class="kv"><span>منه متأخر</span><b class="red">'+money(over)+'</b></div>'
+    +'<div class="kv"><span>اتقبض الشهر ده</span><b class="green">'+money(collectedIn(m))+'</b></div>'
+    +'<div class="kv"><span>عملاء خلصوا</span><b>'+db.custs.filter(function(c){ return remaining(c)<=0 }).length+'</b></div></div>'
+    +'<div class="card"><h3>كشف حساب العملاء</h3><table class="rep"><tr><th>العميل</th><th>المبلغ</th><th>دفع</th><th>باقي</th></tr>'
+    +(rows||'<tr><td colspan="4">مفيش عملاء</td></tr>')+'</table></div>'
+    +(full()?'':'<div class="lock">كشف الحساب الكامل في النسخة الكاملة. المجانية بتعرض الأرقام الأساسية بس.</div>');
+}
+
+/* ================== الإعدادات ================== */
 function vSettings(){
-  var h='<div class="card"><b>اسم المحل / الورشة</b>'
-   + '<div class="field" style="margin-top:8px"><input id="shopInput" placeholder="مثال: محل الأمانة — أجهزة كهربائية" value="'+esc(db.shop)+'"></div>'
-   + '<button class="btn acc" onclick="saveShop()">حفظ الاسم</button></div>';
-  h+='<div class="card"><div class="row between"><b>النسخة</b>'+(full()?pill('كاملة','delivered'):pill('مجانية','ready'))+'</div>';
-  if(full()) h+='<p class="muted">الكود: '+esc((db.lic.code||'').replace(/(\d{4})(\d{4})(\d{4})/,'$1-$2-$3'))+'</p>';
-  else h+='<p class="muted">المجاني: لحد '+FREE_LIMIT+' عميل، وتقرير الشهر بالإجمالي بس.</p><button class="btn acc" onclick="openActivate()">عندي كود</button>';
-  h+='</div>';
-  h+='<div class="card"><b>النسخ الاحتياطي</b><p class="muted">البيانات محفوظة على الموبايل بس. لو مسحت البرنامج بتتمسح.</p>'
-   + '<button class="btn sec" onclick="exportData()">نزّل نسخة من البيانات</button></div>';
-  h+='<div class="card"><b>مسح كل حاجة</b><p class="muted">هيمسح كل العملاء والدفعات.</p><button class="btn warn" onclick="wipeAll()">امسح الكل</button></div>';
-  h+='<div class="card"><b>عن البرنامج</b><p class="muted">أقساطي — متابعة تقسيط العملاء. شغال من غير نت، والبيانات على موبايلك.</p></div>';
-  return h;
+  return '<h2>الإعدادات</h2>'
+    +'<div class="card"><div class="field"><label>اسم المحل / الشركة</label><input id="stShop" value="'+esc(db.shop)+'" placeholder="اسم المحل"></div>'
+    +'<div class="field"><label>تليفون (يظهر في الإيصال)</label><input id="stPhone" inputmode="tel" value="'+esc(db.phone)+'"></div>'
+    +'<button class="btn sm" style="width:100%" onclick="saveShop()">حفظ البيانات</button></div>'
+    +'<div class="card"><h3>النسخة</h3><div class="kv"><span>الحالة</span><b>'+(full()?'كاملة ✓':'مجانية')+'</b></div>'
+    +'<button class="btn '+(full()?'sec':'')+'" style="margin-top:8px" onclick="openActivate()">'+(full()?'شوف الكود':'عندي كود تفعيل')+'</button></div>'
+    +'<div class="card"><h3>النسخة الاحتياطية</h3><p class="muted">كل حاجة على الموبايل. نزّل نسخة كل فترة، ولو غيّرت الموبايل رجّعها من الملف.</p>'
+    +'<button class="btn sec sm" style="width:100%" onclick="exportData()">⬇️ نزّل نسخة احتياطية</button>'
+    +'<label class="btn sec sm" style="width:100%;margin-top:8px;text-align:center">⬆️ رجّع من ملف<input type="file" accept="application/json" style="display:none" onchange="importData(this)"></label></div>'
+    +'<div class="card"><button class="btn ghost sm" style="width:100%" onclick="seedDemo()">حمّل بيانات مثال</button>'
+    +'<button class="btn warn sm" style="width:100%;margin-top:8px" onclick="wipeAll()">امسح كل البيانات</button></div>'
+    +'<p class="muted" style="text-align:center;font-size:13px">أقساطي · شغال من غير نت · بياناتك على موبايلك بس</p>';
 }
-function saveShop(){ db.shop=(document.getElementById('shopInput').value||'').trim(); save(); render(); toast('اتحفظ') }
-function wipeAll(){ sheet('<b>تمسح كل البيانات؟</b><p class="muted">مش هينفع ترجعها.</p><div class="row" style="gap:8px"><button class="btn warn grow" onclick="doWipe()">امسح</button><button class="btn sec" onclick="closeSheet()">إلغاء</button></div>') }
-function doWipe(){ var shop=db.shop; db=blank(); db.shop=shop; save(); closeSheet(); setTab('home'); toast('اتمسح كله') }
+function saveShop(){
+  db.shop=document.getElementById('stShop').value.trim();
+  db.phone=document.getElementById('stPhone').value.trim();
+  save(); render(); toast('اتحفظ ✓');
+}
+function wipeAll(){
+  sheet('<h3>تمسح كل البيانات؟</h3><p class="muted">كل العملاء والأقساط هيتمسحوا من الموبايل — مفيش رجوع.</p>'
+    +'<button class="btn warn" onclick="doWipe()">امسح</button><button class="btn sec" style="margin-top:10px" onclick="closeSheet()">لا</button>');
+}
+function doWipe(){ db=blank(); save(); closeSheet(); setTab('home'); toast('اتمسح كله') }
+
+/* ================== نسخة احتياطية ================== */
 function exportData(){
-  var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});
-  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='aqsati-backup.json'; a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href) },3000);
+  try{
+    var blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='aqsati-backup-'+dateInputVal(Date.now())+'.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove() },1500);
+    toast('نزلت النسخة ✓');
+  }catch(e){ toast('مش قادر ينزّل — جرب من كروم') }
+}
+function importData(input){
+  var f=input.files&&input.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(!d||!d.custs) throw new Error('bad');
+      db=d; if(!db.lic) db.lic={on:false,code:''};
+      save(); render(); toast('رجعت البيانات ✓ ('+db.custs.length+' عميل)');
+    }catch(e){ toast('الملف مش صح') }
+  };
+  r.readAsText(f);
 }
 
-/* ================== التنشيط ================== */
+/* ================== التفعيل والتثبيت ================== */
 function openActivate(){
-  sheet('<b style="font-size:18px">النسخة الكاملة</b>'
-   + '<p class="muted">لو معاك كود التفعيل اكتبه هنا. الكود ١٢ رقم.</p>'
-   + '<div class="field"><input id="actCode" inputmode="numeric" placeholder="0000-0000-0000"></div>'
-   + '<button class="btn acc" onclick="doActivate()">فعّل</button>'
-   + '<p class="muted" style="margin-top:12px">مش معاك كود؟ اطلبه على واتساب 01552488196 أو حوّل ١٥٠ جنيه فودافون كاش على 01060106203 وابعت الكود اللي هتستلمه.</p>');
+  sheet('<h3>كود التفعيل</h3>'
+    +'<p class="muted">الكود بيوصلك على الواتساب بعد التحويل على فودافون كاش (01060106203). اكتبه مرة واحدة ويفضل محفوظ.</p>'
+    +'<div class="field"><label>الكود</label><input id="actCode" inputmode="numeric" placeholder="0000-0000-0000" style="text-align:center;letter-spacing:2px;font-size:20px"></div>'
+    +'<button class="btn" onclick="doActivate()">فعّل النسخة الكاملة</button>'
+    +'<button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">بعدين</button>'
+    +'<div class="muted" style="margin-top:12px;font-size:13.5px">لو الكود مش شغال ابعتلنا على واتساب 01552488196.</div>');
 }
 function doActivate(){
-  var v=document.getElementById('actCode').value;
-  if(!checkCode(v)){ toast('الكود مش صح'); return }
-  db.lic={on:true,code:digitsOnly(v)}; save(); closeSheet(); render(); toast('اتفتحت النسخة الكاملة 🎉');
+  var v=(document.getElementById('actCode').value||'');
+  if(checkCode(v)){ db.lic={on:true,code:digitsOnly(v)}; save(); closeSheet(); render(); toast('النسخة الكاملة اتفعلت ✓') }
+  else { toast('الكود مش صح — راجعه تاني') }
 }
-
-/* ================== التثبيت ================== */
-var installEvt=null;
-window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); installEvt=e });
 function openInstall(){
-  if(installEvt){ installEvt.prompt(); installEvt=null; return }
-  sheet('<b>تثبيت أقساطي على الموبايل</b><ol class="muted" style="padding-inline-start:18px;line-height:1.9">'
-   + '<li>لو أندرويد على كروم: من النقط التلاتة فوق ← «إضافة إلى الشاشة الرئيسية».</li>'
-   + '<li>لو آيفون على سفاري: زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>'
-   + '<li>بعدها البرنامج يفتح من الأيقونة زي أي تطبيق، وشغال من غير نت.</li></ol>');
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/i.test(ua);
+  var steps=ios
+    ?'<div class="card"><b>على الآيفون (سفاري):</b><div class="muted" style="margin-top:6px">١) دوس زرار المشاركة ⬆️.<br>٢) اختار «إضافة إلى الشاشة الرئيسية».<br>٣) دوس «إضافة».</div></div>'
+    :'<div class="card"><b>على الأندرويد (كروم):</b><div class="muted" style="margin-top:6px">١) من فوق على اليمين دوس ⋮<br>٢) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٣) دوس «تثبيت».</div></div>';
+  sheet('<h3>ثبّت أقساطي على موبايلك</h3>'+steps+'<div class="muted">بعد التثبيت هتلاقي أيقونة «أقساطي» على الشاشة وتفتح من غير نت.</div>'
+    +'<button class="btn" style="margin-top:14px" onclick="closeSheet()">تمام</button>');
 }
 
-/* ================== البداية ================== */
-load(); render();
-if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js') }catch(e){} }
+/* ================== مثال ================== */
+function seedDemo(){
+  if(!db.shop) db.shop='معرض النور';
+  var now=startOfDay(Date.now());
+  var demo=[
+    {name:'أحمد سيد',phone:'01000000001',total:12000,down:2000,count:10,period:30,first:now-90*86400000},
+    {name:'منى حسن',phone:'01000000002',total:6000,down:0,count:6,period:30,first:now-40*86400000},
+    {name:'كريم فؤاد',phone:'01000000003',total:3500,down:500,count:3,period:14,first:now-20*86400000}
+  ];
+  demo.forEach(function(d){
+    if(db.custs.some(function(x){ return x.name===d.name })) return;
+    db.custs.push({id:uid(),name:d.name,phone:d.phone,note:'',total:d.total,down:d.down,count:d.count,period:d.period,createdAt:now-d.count*d.period*86400000,plan:makePlan(d.total,d.down,d.count,d.period,d.first)});
+  });
+  save(); render(); toast('دي بيانات مثال — امسحها وقت ما تحب');
+}
 
+/* ================== الإقلاع ================== */
+function params(){
+  var p={}, h=location.hash.replace(/^#/,'');
+  h.split('&').forEach(function(kv){ if(!kv) return; var a=kv.split('='); p[a[0]]=a.length>1?a[1]:'1' });
+  return p;
+}
+function boot(){
+  var p=params();
+  if(p.silent) window.__silent=1;
+  if(p.demo) seedDemo();
+  if(p.tab) tab=p.tab;
+  if(p.shop){ db.shop=decodeURIComponent(p.shop); save() }
+  render();
+  if(p.sheet==='new') openCustForm();
+  if(p.cust){ var c=(p.cust==='first'?db.custs[0]:cust(p.cust)); if(c) openCust(c.id) }
+  if(p.lic){ openActivate(); var el=document.getElementById('actCode'); if(el&&p.lic!=='1') el.value=decodeURIComponent(p.lic) }
+  if(p.selftest) runSelfTest();
+}
+
+/* ================== اختبار ذاتي ================== */
+function runSelfTest(){
+  var out=[], pass=0, fail=0;
+  function ok(name,cond,extra){ if(cond){ pass++; out.push('PASS  '+name) } else { fail++; out.push('FAIL  '+name+(extra!==undefined?('  → '+extra):'')) } }
+  var backup=JSON.stringify(db);
+  try{
+    db=blank();
+    ok('رقم عربي', num('١٢٣٤')===1234, num('١٢٣٤'));
+    ok('فلوس', money(2500)==='2,500 ج.م', money(2500));
+    var first=parseDateInput('2026-12-01');
+    ok('تاريخ من الحقل', dateInputVal(first)==='2026-12-01', dateInputVal(first));
+
+    var plan=makePlan(12000,2000,10,30,first);
+    ok('عدد الأقساط', plan.length===10, plan.length);
+    ok('مجموع الأقساط = الباقي', plan.reduce(function(s,p){ return s+p.amount },0)===10000, plan.reduce(function(s,p){ return s+p.amount },0));
+    ok('توزيع متساوي', plan[0].amount===1000 && plan[9].amount===1000, plan[0].amount+'/'+plan[9].amount);
+    var plan2=makePlan(1000,0,3,7,first);
+    ok('الكسر في آخر قسط', plan2.reduce(function(s,p){ return s+p.amount },0)===1000 && plan2[2].amount===334, plan2.map(function(p){return p.amount}).join(','));
+    ok('تباعد التواريخ', daysBetween(plan2[0].dueAt,plan2[1].dueAt)===7, daysBetween(plan2[0].dueAt,plan2[1].dueAt));
+    ok('مقدم = المبلغ كله', makePlan(5000,5000,6,30,first).length===0);
+
+    openCustForm();
+    document.getElementById('cName').value='أحمد سيد';
+    document.getElementById('cPhone').value='01012345678';
+    document.getElementById('cTotal').value='12000';
+    document.getElementById('cDown').value='2000';
+    document.getElementById('cCount').value='10';
+    document.getElementById('cPeriod').value='30';
+    document.getElementById('cFirst').value='2026-12-01';
+    planPreview();
+    ok('معاينة الخطة بتظهر', document.getElementById('planPrev').innerHTML.indexOf('10 قسط')>=0, document.getElementById('planPrev').innerHTML);
+    saveCust('');
+    var c1=db.custs[0];
+    ok('العميل اتسجل', db.custs.length===1 && c1.name==='أحمد سيد', db.custs.length);
+    ok('الباقي بعد المقدم', remaining(c1)===10000, remaining(c1));
+    ok('المدفوع بيحسب المقدم', paidTotal(c1)===2000, paidTotal(c1));
+
+    var today=startOfDay(Date.now());
+    c1.plan[0].dueAt=today-30*86400000;
+    c1.plan[1].dueAt=today-5*86400000;
+    c1.plan[2].dueAt=today+25*86400000;
+    save();
+    ok('المتأخر محسوب', overdueOf(c1)===2000, overdueOf(c1));
+    ok('حالة متأخر', statusOf(c1)==='late', statusOf(c1));
+    ok('القسط الجاي صح', nextInst(c1).no===1, nextInst(c1)&&nextInst(c1).no);
+    ok('عدد أيام التأخير', lateDays(c1)>=29, lateDays(c1));
+
+    openPay(c1.id,1);
+    document.getElementById('payAmt').value='1000';
+    doPay(c1.id,1);
+    ok('قسط اتقبض بالكامل', num(findPlan(c1,1).paid)===1000 && remaining(c1)===9000, remaining(c1));
+    ok('حالة القسط اتسجلت', findPlan(c1,1).paidAt>0);
+    ok('الباقي المتأخر قل', overdueOf(c1)===1000, overdueOf(c1));
+
+    openPay(c1.id,2);
+    document.getElementById('payAmt').value='400';
+    doPay(c1.id,2);
+    ok('دفعة جزئية اتسجلت', num(findPlan(c1,2).paid)===400, findPlan(c1,2).paid);
+    ok('الباقي اتقل', remaining(c1)===8600, remaining(c1));
+
+    openPay(c1.id,0);
+    document.getElementById('payAmt').value='600';
+    doPay(c1.id,0);
+    ok('دفعة حرة اتوزعت على القسط الناقص', num(findPlan(c1,2).paid)===1000, findPlan(c1,2).paid);
+    ok('الباقي بعد الدفعة الحرة', remaining(c1)===8000, remaining(c1));
+
+    var rc=receiptHTML(c1);
+    ok('الإيصال فيه المبلغ والعميل', rc.indexOf('أحمد سيد')>=0 && rc.indexOf('الباقي')>=0);
+    ok('رقم واتساب', waPhone('01012345678')==='201012345678', waPhone('01012345678'));
+    var rm=waMsg(c1,'remind');
+    ok('رسالة التذكير فيها الباقي', rm.indexOf('8,000')>=0, rm);
+    ok('رسالة الإيصال فيها الباقي', waMsg(c1,'receipt').indexOf('8,000')>=0, waMsg(c1,'receipt'));
+
+    var re=load();
+    ok('الحفظ على الجهاز', re.custs.length===1 && re.custs[0].name==='أحمد سيد');
+
+    render();
+    ok('الرئيسية بتفتح', document.getElementById('view').innerHTML.length>100);
+    setTab('custs');
+    ok('قايمة العملاء فيها العميل', document.getElementById('view').innerHTML.indexOf('أحمد سيد')>=0);
+    setTab('report');
+    ok('التقرير فيه كشف الحساب', document.getElementById('view').innerHTML.indexOf('كشف حساب')>=0);
+    setTab('settings');
+    ok('الإعدادات بتفتح', document.getElementById('view').innerHTML.indexOf('النسخة الاحتياطية')>=0);
+    setTab('home');
+
+    var code=codeFor(1);
+    ok('كود التفعيل الصحيح', checkCode(code)===true, code);
+    ok('كود غلط', checkCode('1111-2222-3333')===false);
+    ok('كود بأرقام عربية', checkCode(prettyCode(code).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'.charAt(+d) }))===true);
+
+    db.custs=[]; db.lic={on:false,code:''};
+    for(var i=0;i<FREE_CUST;i++){ db.custs.push({id:'x'+i,name:'ع'+i,phone:'',total:1000,down:0,count:2,period:30,createdAt:Date.now(),plan:makePlan(1000,0,2,30,Date.now())}) }
+    save(); openCustForm();
+    ok('حد النسخة المجانية بيمنع', document.getElementById('sheetBody').innerHTML.indexOf('وصلت لحد')>=0);
+    closeSheet();
+    db.lic={on:true,code:'test'};
+    openCustForm();
+    ok('الكاملة بتفتح الفورم', document.getElementById('sheetBody').innerHTML.indexOf('اسم العميل')>=0);
+    closeSheet();
+
+    ok('النسخة الاحتياطية JSON صالح', JSON.parse(JSON.stringify(db)).custs.length===FREE_CUST);
+  }catch(e){
+    fail++; out.push('FAIL  استثناء: '+(e&&e.message?e.message:e));
+  }
+  db=JSON.parse(backup); save(); render();
+  var pre=document.createElement('pre');
+  pre.id='selftestOut';
+  pre.style.cssText='position:fixed;inset:0;z-index:999;background:#fff;color:#000;font-size:11px;padding:8px;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap';
+  pre.textContent='SELFTEST pass='+pass+' fail='+fail+'\n'+out.join('\n');
+  document.body.appendChild(pre);
+  return {pass:pass,fail:fail};
+}
+function findPlan(c,no){ for(var i=0;i<c.plan.length;i++){ if(c.plan[i].no===no) return c.plan[i] } return null }
+
+boot();
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js') }catch(e){} }
 </script>
 </body>
 </html>
